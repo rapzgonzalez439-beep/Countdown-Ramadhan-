@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marhaban ya Ramadan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0A2523; --surface:#103633; --ink:#F2EFE4; --muted:#9FC4BC;
+  --gold:#EBC65B; --mint:#7FD1B9; --on-gold:#201800; --star:#F2EFE4;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    color-scheme: light;
+    --bg:#E6F3EE; --surface:#FFFFFF; --ink:#0A2523; --muted:#3F6B63;
+    --gold:#A87400; --mint:#0E8466; --on-gold:#FFFFFF; --star:#A87400;
+  }
+}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0A2523;--surface:#103633;--ink:#F2EFE4;--muted:#9FC4BC;--gold:#EBC65B;--mint:#7FD1B9;--on-gold:#201800;--star:#F2EFE4}
+:root[data-theme="light"]{color-scheme:light;--bg:#E6F3EE;--surface:#FFFFFF;--ink:#0A2523;--muted:#3F6B63;--gold:#A87400;--mint:#0E8466;--on-gold:#FFFFFF;--star:#A87400}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(180deg,var(--sky-a),var(--sky-b));background-attachment:fixed;color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.6;min-height:100vh;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 20px 64px}
+.hero{text-align:center}
+.sky{position:relative;isolation:isolate;width:min(300px,70vw);margin:0 auto}
+.sky::before{content:"";position:absolute;inset:-35%;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 30%,transparent),transparent 72%)}
+.sky svg{display:block;width:100%;height:auto}
+.moon{animation:rise 1.6s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.star{fill:var(--star)}
+.ar{font-family:Amiri,'Noto Naskh Arabic',serif;font-size:clamp(2.2rem,9vw,3.4rem);color:var(--gold);margin:.2em 0 0;line-height:1.3}
+h1{font-family:Amiri,Georgia,serif;font-weight:700;font-size:clamp(1.8rem,6vw,2.6rem);margin:.1em 0 .2em}
+.sub{color:var(--muted);margin:0 auto;max-width:44ch}
+.count{display:flex;justify-content:center;gap:12px;margin:28px 0 6px}
+.count div{background:var(--surface);border-radius:14px;padding:12px 8px;min-width:72px}
+.count b{display:block;font-family:Amiri,Georgia,serif;font-size:1.9rem;line-height:1.2}
+.count span{font-size:.8rem;color:var(--muted)}
+.note{text-align:center;color:var(--muted);font-size:.88rem;margin:0 0 8px}
+section{background:var(--surface);border-radius:20px;padding:24px;margin-top:20px}
+section h2{font-family:Amiri,Georgia,serif;font-size:1.5rem;margin:0 0 12px}
+label{display:block;margin-bottom:6px;color:var(--muted);font-size:.95rem}
+input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:2px solid transparent;background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{font:inherit;cursor:pointer;border:2px solid var(--muted);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.card{border-left:6px solid var(--gold);padding:8px 0 8px 18px;margin:8px 0 16px}
+.card .to{font-family:Amiri,Georgia,serif;font-weight:700;font-size:1.6rem;margin:0 0 6px}
+.card .msg{margin:0;font-size:1.08rem;max-width:60ch}
+.card .from{margin:10px 0 0;color:var(--muted);font-size:.95rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:12px;padding:12px 20px;background:var(--gold);color:var(--on-gold)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--muted)}
+.status{min-height:1.4em;color:var(--mint);margin:10px 0 0;font-size:.95rem}
+footer{text-align:center;color:var(--muted);margin-top:36px;font-size:.9rem}
+.theme{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:3;border-radius:999px;padding:8px 14px;background:var(--surface);color:var(--ink);border:0;font:inherit;cursor:pointer}
+:root{--sky-a:#05201E;--sky-b:#0E3A36;--mosque:#04201D;--dot-o:1}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--sky-a:#CFE9E0;--sky-b:#F2FBF7;--mosque:#B7DACE;--dot-o:0}}
+:root[data-theme="dark"]{--sky-a:#05201E;--sky-b:#0E3A36;--mosque:#04201D;--dot-o:1}
+:root[data-theme="light"]{--sky-a:#CFE9E0;--sky-b:#F2FBF7;--mosque:#B7DACE;--dot-o:0}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 6l8 22 22-8-8 22 22 8-22 8 8 22-22-8-8 22-8-22-22 8 8-22-22-8 22-8-8-22 22 8z' fill='none' stroke='%23C9A23A' stroke-opacity='.16'/%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%)}
+.dot{position:absolute;border-radius:50%;background:var(--star);opacity:0;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:calc(.15*var(--dot-o))}50%{opacity:calc(.95*var(--dot-o))}}
+.lamp{position:absolute;top:0;width:44px;transform-origin:50% 0;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--gold) 65%,transparent));animation:sway 5s ease-in-out infinite alternate}
+.lamp svg{display:block;width:100%;height:auto;overflow:visible}
+.l1{left:3%}
+.l2{left:calc(3% + 58px);animation-duration:6.5s;animation-delay:-2s}
+.l3{right:3%;animation-duration:5.8s;animation-delay:-1s}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.mosque{position:absolute;left:0;bottom:0;width:100%;height:min(20vw,170px);overflow:visible;fill:var(--mosque)}
+@media (prefers-reduced-motion: reduce){.moon,.lamp,.dot{animation:none}.dot{opacity:calc(.5*var(--dot-o))}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute"><defs><symbol id="lan" viewBox="0 0 40 70"><path d="M14 8h12l3 6H11z" fill="var(--gold)"/><path d="M11 14h18c4 10 4 26 0 36H11c-4-10-4-26 0-36z" fill="var(--gold)" fill-opacity=".92"/><path d="M20 14v36M11 32h18" stroke="var(--bg)" stroke-opacity=".4" stroke-width="1.2" fill="none"/><path d="M13 50h14l-3 8H16z" fill="var(--gold)"/><circle cx="20" cy="62" r="3" fill="var(--gold)"/></symbol></defs></svg>
+  <div class="lamp l1"><svg viewBox="0 0 40 150"><line x1="20" y1="0" x2="20" y2="80" stroke="var(--gold)" stroke-opacity=".6"/><use href="#lan" x="0" y="80" width="40" height="70"/></svg></div>
+  <div class="lamp l2"><svg viewBox="0 0 40 100"><line x1="20" y1="0" x2="20" y2="30" stroke="var(--gold)" stroke-opacity=".6"/><use href="#lan" x="0" y="30" width="40" height="70"/></svg></div>
+  <div class="lamp l3"><svg viewBox="0 0 40 130"><line x1="20" y1="0" x2="20" y2="60" stroke="var(--gold)" stroke-opacity=".6"/><use href="#lan" x="0" y="60" width="40" height="70"/></svg></div>
+  <svg class="mosque" viewBox="0 0 800 160" preserveAspectRatio="xMidYMax meet"><path d="M-3000 160V138H3800V160z M48 160V50L58 18L68 50V160z M44 70h28v6H44z M150 160V120a45 45 0 0 1 90 0V160z M320 160V100a80 80 0 0 1 160 0V160z M398 20V6h4v14z M560 160V120a45 45 0 0 1 90 0V160z M732 160V50L742 18L752 50V160z M728 70h28v6h-28z"/></svg>
+</div>
+<button class="theme" id="theme" type="button">Ganti tema</button>
+<main>
+  <div class="hero">
+    <div class="sky">
+      <svg viewBox="0 0 300 220" role="img" aria-label="Bulan sabit dan bintang">
+        <defs>
+          <mask id="cut">
+            <rect width="300" height="220" fill="#fff"/>
+            <circle cx="170" cy="92" r="64" fill="#000"/>
+          </mask>
+        </defs>
+        <g id="stars"></g>
+        <g class="moon">
+          <circle cx="132" cy="112" r="78" fill="var(--gold)" mask="url(#cut)"/>
+          <path d="M216 70l4.5 11 11.5 1-8.7 7.7 2.7 11.3-10-6.1-10 6.1 2.7-11.3-8.7-7.7 11.5-1z" fill="var(--gold)"/>
+        </g>
+      </svg>
+    </div>
+    <p class="ar" lang="ar" dir="rtl">رمضان مبارك</p>
+    <h1>Marhaban ya Ramadan</h1>
+    <p class="sub">Sambut bulan puasa dengan ucapan yang tulus untuk keluarga, sahabat, dan rekan.</p>
+  </div>
+
+  <div id="countWrap">
+    <div class="count" aria-live="off">
+      <div><b id="d">0</b><span>hari</span></div>
+      <div><b id="h">0</b><span>jam</span></div>
+      <div><b id="m">0</b><span>menit</span></div>
+      <div><b id="s">0</b><span>detik</span></div>
+    </div>
+    <p class="note">Perkiraan awal Ramadan 1448 H: 8 Februari 2027. Tanggal resmi mengikuti keputusan pemerintah.</p>
+  </div>
+
+  <section>
+    <h2>Buat ucapanmu</h2>
+    <label for="name">Untuk siapa ucapan ini?</label>
+    <input id="name" type="text" maxlength="40" placeholder="Contoh: Mas Rusdi" autocomplete="off">
+    <label for="from" style="margin-top:12px">Dari siapa?</label>
+    <input id="from" type="text" maxlength="40" placeholder="Nama kamu (boleh dikosongkan)" autocomplete="off">
+    <div class="chips" role="group" aria-label="Pilih jenis ucapan">
+      <button class="chip" type="button" data-k="sambut" aria-pressed="true">Menyambut</button>
+      <button class="chip" type="button" data-k="maaf" aria-pressed="false">Mohon maaf</button>
+      <button class="chip" type="button" data-k="doa" aria-pressed="false">Doa</button>
+      <button class="chip" type="button" data-k="santai" aria-pressed="false">Santai</button>
+      <button class="chip" type="button" data-k="formal" aria-pressed="false">Formal</button>
+      <button class="chip" type="button" data-k="keluarga" aria-pressed="false">Keluarga</button>
+    </div>
+    <div class="card">
+      <p class="to" id="to"></p>
+      <p class="msg" id="msg"></p>
+      <p class="from" id="fromOut"></p>
+    </div>
+    <div class="actions">
+      <button class="btn" id="next" type="button">Ucapan lain</button>
+      <button class="btn" id="copy" type="button">Salin ucapan</button>
+      <button class="btn alt" id="share" type="button">Bagikan</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+
+  <footer>Semoga puasa kita diterima dan Ramadan ini penuh berkah.</footer>
+</main>
+
+<script>
+(function(){
+  // Bintang
+  var g = document.getElementById('stars'), ns = 'http://www.w3.org/2000/svg';
+  [[30,30,2],[68,70,1.4],[250,40,1.8],[270,130,1.3],[44,150,1.6],[210,175,1.4],[110,24,1.2],[160,200,1.2],[285,80,1.2],[16,95,1.2]].forEach(function(p){
+    var c = document.createElementNS(ns,'circle');
+    c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]); c.setAttribute('r',p[2]); c.setAttribute('class','star');
+    g.appendChild(c);
+  });
+
+  // Hitung mundur
+  var target = new Date(2027, 1, 8);
+  var wrap = document.getElementById('countWrap');
+  function tick(){
+    var diff = target - new Date();
+    if (diff <= 0){
+      wrap.innerHTML = '<p class="note">Ramadan telah tiba. Selamat menunaikan ibadah puasa.</p>';
+      return false;
+    }
+    var s = Math.floor(diff/1000);
+    document.getElementById('d').textContent = Math.floor(s/86400);
+    document.getElementById('h').textContent = Math.floor(s%86400/3600);
+    document.getElementById('m').textContent = Math.floor(s%3600/60);
+    document.getElementById('s').textContent = s%60;
+    return true;
+  }
+  if (tick()){
+    var iv = setInterval(function(){ if (!tick()) clearInterval(iv); }, 1000);
+  }
+
+  // Ucapan
+  var T = {
+    sambut: [
+      "Marhaban ya Ramadan. Selamat menunaikan ibadah puasa. Semoga bulan penuh berkah ini membuat hati kita lebih lapang dan semakin dekat dengan-Nya.",
+      "Ramadan telah tiba. Selamat berpuasa, semoga setiap detiknya menjadi ladang pahala dan setiap hari membawa ketenangan.",
+      "Selamat datang, bulan suci. Semoga kita diberi kekuatan untuk menjalani puasa dengan sabar, ikhlas, dan penuh syukur.",
+      "Marhaban ya Ramadan. Semoga bulan ini menjadi awal baru untuk memperbaiki diri dan memperbanyak kebaikan.",
+      "Bulan yang dinanti akhirnya datang. Selamat menunaikan ibadah puasa, semoga lancar dari awal sampai akhir.",
+      "Selamat berpuasa. Semoga Ramadan tahun ini terasa lebih khusyuk, lebih hangat, dan lebih bermakna dari sebelumnya."
+    ],
+    maaf: [
+      "Menjelang Ramadan, aku mohon maaf lahir dan batin atas semua salah kata dan perbuatan. Semoga kita memasuki bulan suci dengan hati yang bersih.",
+      "Sebelum Ramadan tiba, izinkan aku meminta maaf lahir dan batin. Semoga puasa kita dimulai dengan hati yang lapang.",
+      "Jika selama ini ada kata atau sikapku yang menyakiti, mohon dimaafkan. Selamat menyambut Ramadan, semoga penuh berkah.",
+      "Maaf atas segala khilaf, yang disengaja maupun tidak. Semoga kita bertemu Ramadan dengan hati yang ringan.",
+      "Menjelang bulan suci, aku mohon maaf atas semua kekurangan. Terima kasih sudah menjadi bagian baik dalam hidupku.",
+      "Mari saling memaafkan sebelum berpuasa. Semoga Ramadan menjadi awal lembaran yang bersih untuk kita semua."
+    ],
+    doa: [
+      "Semoga puasa, salat, dan seluruh amal ibadah kita diterima Allah SWT, dan semoga Ramadan ini membawa ampunan, ketenangan, serta keberkahan.",
+      "Ya Allah, pertemukan kami dengan Ramadan, mudahkan puasa kami, dan terimalah amal ibadah kami. Aamiin.",
+      "Semoga di bulan suci ini doa-doamu dikabulkan, dosa-dosamu diampuni, dan hatimu diliputi ketenangan. Aamiin.",
+      "Semoga Allah memberimu kesehatan untuk berpuasa, kekuatan untuk beribadah, dan keluasan rezeki sepanjang Ramadan. Aamiin.",
+      "Semoga Ramadan ini menjadi jalan kita meraih ampunan dan keberkahan, dan semoga keluargamu selalu dalam lindungan-Nya.",
+      "Semoga setiap sujud, sedekah, dan kesabaran kita di bulan ini dicatat sebagai amal terbaik. Aamiin ya rabbal alamin."
+    ],
+    santai: [
+      "Selamat berpuasa! Semoga kuat sampai magrib, sabar sampai azan berkumandang, dan takjilnya selalu cukup.",
+      "Puasa dimulai, godaan juga dimulai. Semangat ya, semoga kuat melihat es teh menjelang magrib!",
+      "Selamat berpuasa! Semoga sahurnya tidak kesiangan dan bukanya tidak kalap.",
+      "Ramadan datang, waktunya berburu takjil. Semoga puasanya lancar dan perutnya tetap bersahabat.",
+      "Marhaban ya Ramadan! Semoga rajin tarawih, rajin berbagi, dan dompet aman dari godaan diskon buka puasa.",
+      "Satu bulan latihan sabar dimulai. Semangat, kita pasti bisa sampai Lebaran!"
+    ],
+    formal: [
+      "Dengan penuh hormat, kami mengucapkan selamat menunaikan ibadah puasa Ramadan. Semoga seluruh ibadah Bapak/Ibu diterima dan diberkahi Allah SWT.",
+      "Atas nama pribadi, saya mengucapkan Marhaban ya Ramadan. Mohon maaf lahir dan batin atas segala kekhilafan.",
+      "Selamat menyambut bulan suci Ramadan. Semoga kesehatan dan kelancaran senantiasa menyertai Bapak/Ibu dalam menjalankan ibadah.",
+      "Kami segenap keluarga besar mengucapkan selamat berpuasa. Semoga Ramadan ini membawa keberkahan bagi kita bersama.",
+      "Semoga Ramadan ini membawa kedamaian, kebersamaan, dan semangat baru dalam bekerja dan beribadah. Selamat berpuasa.",
+      "Selamat menunaikan ibadah puasa. Terima kasih atas kerja sama dan kebaikan selama ini. Semoga Ramadan membawa berkah bagi kita semua."
+    ],
+    keluarga: [
+      "Selamat berpuasa untuk keluarga tercinta. Semoga Ramadan ini mempererat kebersamaan kita di meja sahur dan saat berbuka.",
+      "Ayah, Ibu, terima kasih sudah selalu mendoakan. Mohon maaf lahir dan batin, selamat menjalankan ibadah puasa.",
+      "Semoga Ramadan membuat rumah kita makin hangat dan penuh doa. Selamat berpuasa, keluargaku.",
+      "Kangen sahur dan buka puasa bersama. Semoga kita semua sehat dan segera berkumpul. Selamat berpuasa.",
+      "Untuk adik dan kakak tersayang, selamat berpuasa. Semoga kita makin kompak dan makin sabar, ya.",
+      "Semoga Allah menjaga keluarga kita, melapangkan rezeki, dan menerima ibadah kita di bulan suci ini. Aamiin."
+    ]
+  };
+  var current = 'sambut', idx = 0;
+  var nameEl = document.getElementById('name'), fromEl = document.getElementById('from');
+  var toEl = document.getElementById('to'), msgEl = document.getElementById('msg'), fromOut = document.getElementById('fromOut');
+  var statusEl = document.getElementById('status');
+
+  function parts(){
+    var n = nameEl.value.trim(), f = fromEl.value.trim();
+    return {
+      head: 'Marhaban ya Ramadan' + (n ? ', ' + n : '') + '!',
+      body: T[current][idx],
+      from: f ? 'Salam hangat, ' + f : ''
+    };
+  }
+  function render(){
+    var p = parts();
+    toEl.textContent = p.head; msgEl.textContent = p.body; fromOut.textContent = p.from;
+    document.getElementById('next').textContent = 'Ucapan lain (' + (idx + 1) + '/' + T[current].length + ')';
+  }
+  render();
+  nameEl.addEventListener('input', render);
+  document.getElementById('next').addEventListener('click', function(){
+    idx = (idx + 1) % T[current].length; render();
+  });
+  fromEl.addEventListener('input', render);
+
+  var chips = document.querySelectorAll('.chip');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      current = c.getAttribute('data-k'); idx = 0;
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      render();
+    });
+  });
+
+  function fullText(){
+    var p = parts();
+    return p.head + '\n' + p.body + (p.from ? '\n' + p.from : '');
+  }
+  function say(t){ statusEl.textContent = t; }
+  document.getElementById('copy').addEventListener('click', function(){
+    var text = fullText();
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); say('Ucapan tersalin.'); } catch(e){ say('Salin manual dari kartu di atas.'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ say('Ucapan tersalin.'); }, fallback);
+    } else { fallback(); }
+  });
+  document.getElementById('share').addEventListener('click', function(){
+    if (navigator.share){ navigator.share({ text: fullText() }).catch(function(){}); }
+    else { say('Perangkat ini belum mendukung berbagi. Pakai tombol Salin ucapan.'); }
+  });
+
+  // Bintang latar
+  var bg = document.getElementById('bg');
+  for (var i = 0; i < 50; i++){
+    var d = document.createElement('i');
+    d.className = 'dot';
+    var sz = 1 + Math.random()*2;
+    d.style.cssText = 'left:' + (Math.random()*100) + '%;top:' + (Math.random()*70) + '%;width:' + sz + 'px;height:' + sz + 'px;animation-delay:-' + (Math.random()*5) + 's;animation-duration:' + (3 + Math.random()*4) + 's';
+    bg.appendChild(d);
+  }
+
+  // Tema
+  var root = document.documentElement;
+  document.getElementById('theme').addEventListener('click', function(){
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && !window.matchMedia('(prefers-color-scheme: light)').matches);
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    root.style.colorScheme = dark ? 'light' : 'dark';
+  });
+})();
+</script>
+</body>
+</html>
